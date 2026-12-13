@@ -1,0 +1,46 @@
+services:
+  master:
+    image: chrislusf/seaweedfs:4.48
+    command: master -ip=master -port=9333 -mdir=/data -volumeSizeLimitMB=128 -defaultReplication=001
+    ports: ["9333:9333"]
+    volumes: ["./cluster/master:/data"]
+
+  volume1:
+    image: chrislusf/seaweedfs:4.48
+    command: volume -mserver=master:9333 -ip=volume1 -port=8080 -dir=/data -max=30
+    depends_on: [master]
+    volumes: ["./cluster/volume1:/data"]
+
+  volume2:
+    image: chrislusf/seaweedfs:4.48
+    command: volume -mserver=master:9333 -ip=volume2 -port=8080 -dir=/data -max=30
+    depends_on: [master]
+    volumes: ["./cluster/volume2:/data"]
+
+  filer:
+    image: chrislusf/seaweedfs:4.48
+    command: filer -master=master:9333 -ip=filer -port=8888 -s3 -s3.port=8333 -s3.config=/etc/seaweedfs/s3.json
+    depends_on: [master, volume1, volume2]
+    ports: ["8333:8333", "8888:8888"]
+    volumes:
+      - ./cluster/filer:/data
+      - ./s3.json:/etc/seaweedfs/s3.json:ro
+  superset:
+    build: .
+    container_name: olist-superset
+    ports:
+      - "8088:8088"
+    environment:
+      - SUPERSET_LOAD_EXAMPLES=no
+      - SUPERSET_SECRET_KEY=changez_moi_par_une_longue_valeur_aleatoire
+    volumes:
+      - ./data:/app/data
+      - superset_home:/app/superset_home
+      - duckdb_secrets:/app/secrets
+    restart: unless-stopped
+    depends_on:
+      - filer
+volumes:
+  superset_home:
+  duckdb_secrets:
+
