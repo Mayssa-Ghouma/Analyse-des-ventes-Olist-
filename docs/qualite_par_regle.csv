@@ -1,0 +1,27 @@
+﻿table_name,rule_id,rule_desc,lignes_controlees,violations,taux_violation_pct
+customers,C1,customer_id non nul,99441,0,0.0
+customers,C2,customer_unique_id non nul,99441,0,0.0
+customers,C3,état sur 2 lettres,99441,0,0.0
+customers,DEDUP,doublons de clé supprimés,99441,0,0.0
+order_items,DEDUP,doublons de clé supprimés,112703,0,0.0
+order_items,I1,"clé (order_id, order_item_id) non nulle",112703,0,0.0
+order_items,I2,prix >= 0,112703,0,0.0
+order_items,I3,frais de port >= 0,112703,0,0.0
+order_items,I4,produit présent dans dim_products,112703,0,0.0
+order_items,I5,vendeur présent dans dim_sellers,112703,0,0.0
+order_payments,DEDUP,doublons de clé supprimés,103886,0,0.0
+order_payments,P1,"clé (order_id, payment_sequential) non nulle",103886,0,0.0
+order_payments,P2,montant >= 0,103886,0,0.0
+order_payments,P3,moyen de paiement connu,103886,3,0.0029
+order_payments,P4,échéances >= 0,103886,0,0.0
+order_reviews,DEDUP,doublons de clé supprimés,99224,0,0.0
+order_reviews,V1,"clé (review_id, order_id) non nulle",99224,0,0.0
+order_reviews,V2,note entre 1 et 5,99224,0,0.0
+order_reviews,V3,réponse >= création,99224,0,0.0
+orders,DEDUP,doublons de clé supprimés,99441,0,0.0
+orders,O1,order_id non nul,99441,0,0.0
+orders,O2,customer_id non nul,99441,0,0.0
+orders,O3,date d'achat valide,99441,0,0.0
+orders,O4,statut autorisé,99441,0,0.0
+orders,O5,approbation >= achat,99441,0,0.0
+orders,O6,livraison >= achat,99441,0,0.0

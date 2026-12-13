@@ -1,0 +1,28 @@
+
+=== A. bronze.orders : version où la colonne sales_channel apparaît ===
+Version 14 : 11 colonnes (sans sales_channel)
+Version 15     : 12 colonnes (avec sales_channel)
+Lot ingéré à cette version : [('2018-01',)]
+
+Lignes avec / sans canal, avant et après le changement :
+       periode  lignes  avec_canal  canal_null
+depuis 2018-01   54011       54011           0
+ avant 2018-01   45430           0       45430
+
+=== B. Refus sans autorisation, succès avec schema_mode='merge' ===
+Table lab créée : 11 colonnes, version 0
+Sans schema_mode -> REFUS : SchemaMismatchError - Cannot cast schema, number of fields does not match: 12 vs 11
+Version après le refus (inchangée) : 0
+Avec schema_mode='merge' -> OK : 12 colonnes, version 1
+_batch_id                         order_id sales_channel
+  2017-12 116f0b09343b49556bbad5f35bee0cdf           NaN
+  2017-12 989225ba6d0ebd5873335f7e01de2ae7           NaN
+  2017-12 641fb0752bf5b5940c376b3a8bb9dc52           NaN
+  2018-01 403b97836b0c04a622354cf531062e5f           web
+  2018-01 95266dbfb7e20354baba07964dac78d5           app
+  2018-01 f271576bed568e896f99eb710cd3a6f8   marketplace
+
+=== C. Pourquoi NULL (et non 0) pour les lots antérieurs ===
+sales_channel est une chaîne : NULL signifie « information non disponible » (le canal n'était pas enregistré avant 2018-01). Mettre 'unknown' ou 0 inventerait une valeur qui n'a jamais existé.
+Pour une colonne numérique, avg() ignore les NULL mais compte les 0 : NULL garde les moyennes justes, 0 les tirerait vers le bas. On met 0 seulement si la valeur existait et valait zéro.
+Dans le gold, l'étiquette 'non_renseigne' n'est qu'un affichage : la donnée reste NULL en bronze et en silver.

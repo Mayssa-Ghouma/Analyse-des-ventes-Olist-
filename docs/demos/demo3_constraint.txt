@@ -1,0 +1,21 @@
+
+=== 1. Ajout de la contrainte ===
+Contrainte ajoutée : price_positive (price >= 0)
+Configuration de la table : {'delta.constraints.price_positive': 'price >= 0'}
+
+=== 2. Écriture d'un lot de 2 lignes : une valide (5,00), une invalide (-3,00) ===
+AVANT la tentative : 112653 lignes, version 25
+Écriture REFUSÉE : DeltaError - Generic DeltaTable error: External error: Invalid data found: 1 rows failed validation check.
+Preview of invalid data:
+
++----------------------------------+---------------+----------------------------------+----------------------------------+--------
+APRÈS la tentative : 112653 lignes, version 25
+Atomicité : OK, aucune ligne écrite (même pas la valide), aucune version créée
+
+=== 3. Dernières opérations de la table ===
+ADD CONSTRAINT {'constraints': '[{"name":"price_positive","expr":"price >= 0"}]'}
+MERGE {'matchedPredicates': '[{"actionType":"update"}]', 'notMatchedBySourcePredicates': '[]', 'mergePredicate': 't._row_key = s._row_key', 'notMatchedPredicates': '[{"actionType":"insert"}]'}
+MERGE {'notMatchedBySourcePredicates': '[]', 'mergePredicate': 't._row_key = s._row_key', 'matchedPredicates': '[{"actionType":"update"}]', 'notMatchedPredicates': '[{"actionType":"insert"}]'}
+
+=== À dire dans la présentation ===
+Les règles qualité du silver trient les lignes une par une (valides vers la table, invalides vers la quarantaine). La contrainte CHECK est une garde au niveau de la table : une écriture qui la viole est rejetée en bloc.

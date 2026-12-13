@@ -1,0 +1,114 @@
+
+=== 1. Demande d'effacement pour la personne 8d50f5… (17 commandes, 17 identifiants client) ===
+
+=== 2. DELETE logique : version courante vs version précédente (voyage dans le temps) ===
+                table  lignes_avant  lisibles_maintenant  lisibles_en_version_precedente
+     bronze.customers            17                    0                              17
+        bronze.orders            17                    0                              17
+   bronze.order_items            16                    0                              16
+bronze.order_payments            17                    0                              17
+ bronze.order_reviews            17                    0                              17
+     silver.customers            17                    0                              17
+        silver.orders            17                    0                              17
+   silver.order_items            16                    0                              16
+silver.order_payments            17                    0                              17
+ silver.order_reviews            17                    0                              17
+-> la ligne a disparu de la version courante, mais l'ancienne version la contient encore : un DELETE seul ne suffit pas pour l'effacement.
+
+=== 3. Gold : recalcul par partition des mois affectés ===
+
+=== 4. VACUUM physique (retention 0) sur les tables touchées ===
+VACUUM bronze.customers        10 fichiers supprimés
+VACUUM bronze.orders           10 fichiers supprimés
+VACUUM bronze.order_items      10 fichiers supprimés
+VACUUM bronze.order_payments   10 fichiers supprimés
+VACUUM bronze.order_reviews    10 fichiers supprimés
+VACUUM silver.customers        10 fichiers supprimés
+VACUUM silver.orders           10 fichiers supprimés
+VACUUM silver.order_items      11 fichiers supprimés
+VACUUM silver.order_payments   10 fichiers supprimés
+VACUUM silver.order_reviews    10 fichiers supprimés
+
+Lecture de silver.customers en version 24 : IMPOSSIBLE (FileNotFoundError)
+
+=== 5. Purge des fichiers CSV sources ===
+data/batches/customers/customers_2017-05.csv                 1 lignes retirées
+data/batches/customers/customers_2017-06.csv                 1 lignes retirées
+data/batches/customers/customers_2017-07.csv                 3 lignes retirées
+data/batches/customers/customers_2017-08.csv                 1 lignes retirées
+data/batches/customers/customers_2017-09.csv                 1 lignes retirées
+data/batches/customers/customers_2017-10.csv                 2 lignes retirées
+data/batches/customers/customers_2017-11.csv                 1 lignes retirées
+data/batches/customers/customers_2018-05.csv                 2 lignes retirées
+data/batches/customers/customers_2018-07.csv                 2 lignes retirées
+data/batches/customers/customers_2018-08.csv                 3 lignes retirées
+data/landing/olist_customers_dataset.csv                     17 lignes retirées
+data/batches/orders/orders_2017-05.csv                       1 lignes retirées
+data/batches/orders/orders_2017-06.csv                       1 lignes retirées
+data/batches/orders/orders_2017-07.csv                       3 lignes retirées
+data/batches/orders/orders_2017-08.csv                       1 lignes retirées
+data/batches/orders/orders_2017-09.csv                       1 lignes retirées
+data/batches/orders/orders_2017-10.csv                       2 lignes retirées
+data/batches/orders/orders_2017-11.csv                       1 lignes retirées
+data/batches/orders/orders_2018-05.csv                       2 lignes retirées
+data/batches/orders/orders_2018-07.csv                       2 lignes retirées
+data/batches/orders/orders_2018-08.csv                       3 lignes retirées
+data/landing/olist_orders_dataset.csv                        17 lignes retirées
+data/batches/order_items/order_items_2017-05.csv             1 lignes retirées
+data/batches/order_items/order_items_2017-06.csv             1 lignes retirées
+data/batches/order_items/order_items_2017-07.csv             2 lignes retirées
+data/batches/order_items/order_items_2017-08.csv             1 lignes retirées
+data/batches/order_items/order_items_2017-09.csv             1 lignes retirées
+data/batches/order_items/order_items_2017-10.csv             2 lignes retirées
+data/batches/order_items/order_items_2017-11.csv             1 lignes retirées
+data/batches/order_items/order_items_2018-05.csv             2 lignes retirées
+data/batches/order_items/order_items_2018-07.csv             2 lignes retirées
+data/batches/order_items/order_items_2018-08.csv             3 lignes retirées
+data/landing/olist_order_items_dataset.csv                   16 lignes retirées
+data/batches/order_payments/order_payments_2017-05.csv       1 lignes retirées
+data/batches/order_payments/order_payments_2017-06.csv       1 lignes retirées
+data/batches/order_payments/order_payments_2017-07.csv       3 lignes retirées
+data/batches/order_payments/order_payments_2017-08.csv       1 lignes retirées
+data/batches/order_payments/order_payments_2017-09.csv       1 lignes retirées
+data/batches/order_payments/order_payments_2017-10.csv       2 lignes retirées
+data/batches/order_payments/order_payments_2017-11.csv       1 lignes retirées
+data/batches/order_payments/order_payments_2018-05.csv       2 lignes retirées
+data/batches/order_payments/order_payments_2018-07.csv       2 lignes retirées
+data/batches/order_payments/order_payments_2018-08.csv       3 lignes retirées
+data/landing/olist_order_payments_dataset.csv                17 lignes retirées
+data/batches/order_reviews/order_reviews_2017-05.csv         1 lignes retirées
+data/batches/order_reviews/order_reviews_2017-06.csv         1 lignes retirées
+data/batches/order_reviews/order_reviews_2017-07.csv         3 lignes retirées
+data/batches/order_reviews/order_reviews_2017-08.csv         1 lignes retirées
+data/batches/order_reviews/order_reviews_2017-09.csv         1 lignes retirées
+data/batches/order_reviews/order_reviews_2017-10.csv         2 lignes retirées
+data/batches/order_reviews/order_reviews_2017-11.csv         1 lignes retirées
+data/batches/order_reviews/order_reviews_2018-05.csv         2 lignes retirées
+data/batches/order_reviews/order_reviews_2018-07.csv         2 lignes retirées
+data/batches/order_reviews/order_reviews_2018-08.csv         3 lignes retirées
+data/landing/olist_order_reviews_dataset.csv                 17 lignes retirées
+55 fichiers CSV nettoyés
+
+=== 6. Recherche de l'identifiant dans les journaux _delta_log (fichiers JSON) ===
+bronze.customers        1 commits sur 28 contiennent encore une trace
+bronze.orders           1 commits sur 28 contiennent encore une trace
+bronze.order_items      1 commits sur 28 contiennent encore une trace
+bronze.order_payments   1 commits sur 28 contiennent encore une trace
+bronze.order_reviews    1 commits sur 28 contiennent encore une trace
+silver.customers        1 commits sur 28 contiennent encore une trace
+silver.orders           1 commits sur 28 contiennent encore une trace
+silver.order_items      1 commits sur 29 contiennent encore une trace
+silver.order_payments   1 commits sur 28 contiennent encore une trace
+silver.order_reviews    1 commits sur 28 contiennent encore une trace
+
+=== 7. Registre des effacements (aucune donnée personnelle conservée) ===
+           request_id   hash_debut  legal_basis  vacuumed  csv_files_purged
+ERASE-20261117-135117 633d4b26f724 RGPD art. 17      True                55
+
+=== Limites à citer dans la présentation ===
+1. VACUUM efface aussi tout l'historique des tables touchées : plus de time travel avant l'effacement.
+2. Le journal _delta_log garde des statistiques min/max de colonnes : voir le résultat de l'étape 6.
+3. Les agrégats gold ne sont pas vacuumés (ils ne contiennent pas de donnée personnelle), mais une cellule à 1 client (ex. 2016-12) pourrait ré-identifier la personne.
+4. Le stockage objet réclame l'espace avec un délai : SeaweedFS compacte ses volumes plus tard.
+5. Le pipeline ne bloque pas une ré-ingestion d'une copie des données : il faudrait consulter le registre à l'ingestion.
+6. Exceptions de l'article 17(3) (obligation légale de conservation) : à vérifier avant d'effacer.

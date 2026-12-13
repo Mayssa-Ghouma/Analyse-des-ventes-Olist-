@@ -1,0 +1,39 @@
+
+=== silver.order_items : 29 versions (version courante v28) ===
+v0        x1   WRITE           2026-11-17 10:54:21  mode = Append
+          -> écriture de données (création de la table ou ajout d'un lot)
+          métriques : {'num_added_files': 1, 'num_removed_files': 0, 'num_partitions': 0, 'num_added_rows': 6, 'execution_time_ms': 3, 'num_retries': 0}
+v1-v24    x24  MERGE           2026-11-17 13:18:45  mergePredicate = t._row_key = s._row_key
+          -> upsert : mise à jour des clés existantes, insertion des nouvelles
+          métriques : {'num_source_rows': 53, 'num_target_rows_inserted': 3, 'num_target_rows_updated': 50, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 8167, 'num_output_rows': 8220, 'num_target_files_scanned':
+v25       x1   ADD CONSTRAINT  2026-11-17 13:20:52  constraints = [{"name":"price_positive","expr":"price >= 0"}]
+          -> ajout d'une contrainte CHECK vérifiée à chaque écriture
+v26       x1   DELETE          2026-11-17 13:51:23  predicate = order_id IN ('5837a2c844decae8a778657425f6d664', 'bf92c69b7cc70f7fc2c37de43e3661
+          -> suppression logique de lignes (les fichiers restent lisibles dans l'historique)
+          métriques : {'num_added_files': 1, 'num_removed_files': 10, 'num_deleted_rows': 16, 'num_copied_rows': 58215, 'execution_time_ms': 602, 'scan_time_ms': 235, 'rewrite_time_ms': 0}
+v27       x1   VACUUM START    2026-11-17 13:51:42  
+          -> début de la suppression physique des fichiers non référencés
+          métriques : {'numFilesToDelete': 11, 'sizeOfDataToDelete': 7160475}
+v28       x1   VACUUM END      2026-11-17 13:51:42  
+          -> fin de la suppression physique
+          métriques : {'numDeletedFiles': 11, 'numVacuumedDirectories': 0}
+
+=== silver.customers : 28 versions (version courante v27) ===
+v0        x1   WRITE           2026-11-17 10:54:20  mode = Append
+          -> écriture de données (création de la table ou ajout d'un lot)
+          métriques : {'num_added_files': 1, 'num_removed_files': 0, 'num_partitions': 0, 'num_added_rows': 4, 'execution_time_ms': 5, 'num_retries': 0}
+v1-v24    x24  MERGE           2026-11-17 11:05:01  mergePredicate = t._row_key = s._row_key
+          -> upsert : mise à jour des clés existantes, insertion des nouvelles
+          métriques : {'num_source_rows': 4, 'num_target_rows_inserted': 4, 'num_target_rows_updated': 0, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 0, 'num_output_rows': 4, 'num_target_files_scanned': 0, 'num
+v25       x1   DELETE          2026-11-17 13:51:21  predicate = customer_unique_id = '8d50f5eadf50201ccdcedfb9e2ac8455'
+          -> suppression logique de lignes (les fichiers restent lisibles dans l'historique)
+          métriques : {'num_added_files': 1, 'num_removed_files': 10, 'num_deleted_rows': 17, 'num_copied_rows': 51422, 'execution_time_ms': 469, 'scan_time_ms': 232, 'rewrite_time_ms': 0}
+v26       x1   VACUUM START    2026-11-17 13:51:41  
+          -> début de la suppression physique des fichiers non référencés
+          métriques : {'numFilesToDelete': 10, 'sizeOfDataToDelete': 5774633}
+v27       x1   VACUUM END      2026-11-17 13:51:42  
+          -> fin de la suppression physique
+          métriques : {'numDeletedFiles': 10, 'numVacuumedDirectories': 0}
+
+=== Comment lire ce journal ===
+Chaque ligne est un commit (une version). L'opération, ses paramètres et ses métriques sont écrits dans _delta_log/<version>.json. La version courante est celle du dernier commit ; DeltaTable(chemin, version=n) relit n'importe quelle version tant que ses fichiers n'ont pas été supprimés par VACUUM.

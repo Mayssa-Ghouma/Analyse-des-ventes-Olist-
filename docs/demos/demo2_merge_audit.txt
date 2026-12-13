@@ -1,0 +1,29 @@
+
+=== 1. État AVANT la correction ===
+{'silver_v': 23, 'silver_rows': 112650, 'silver_price': 13591643.7, 'gold_v': 0, 'ca': 981051.06, 'nb_commandes': 7168}
+
+=== 2. Lot de corrections simulé (order_items_2018-03-C1.csv) ===
+50 prix corrigés (-10 %) + 3 articles ajoutés -> data\batches\order_items\order_items_2018-03-C1.csv
+
+=== 3. Passage par bronze, silver (MERGE) et gold ===
+
+=== 4. État APRÈS la correction ===
+{'silver_v': 24, 'silver_rows': 112653, 'silver_price': 13591235.37, 'gold_v': 1, 'ca': 980643.72, 'nb_commandes': 7168}
+Dernière opération silver.order_items : MERGE
+Métriques du MERGE : {'num_source_rows': 53, 'num_target_rows_inserted': 3, 'num_target_rows_updated': 50, 'num_target_rows_deleted': 0, 'num_target_rows_copied': 8167, 'num_output_rows': 8220, 'num_target_files_scanned': 0, 'num_target_files_skipped_during_scan': 24, 'num_target_files_added': 1, 'num_target_files_removed': 1, 'execution_time_ms': 189, 'scan_time_ms': 171, 'rewrite_time_ms': 2}
+
+=== 5. Audit par time travel : silver.order_items (version avant vs après) ===
+ lignes_avant  lignes_apres  prix_avant  prix_apres  prix_modifies  lignes_ajoutees
+       112650        112653  13591643.7 13591235.37             50                3
+
+=== 6. Audit gold : gold_ca_mois (version avant vs après), seuls les mois changés ===
+   mois  ca_avant  ca_apres   ecart  commandes_avant  commandes_apres
+2018-03 981051.06 980643.72 -407.34             7168             7168
+-> scénario S7 enregistré : output/scenarios/S7.csv
+
+=== 7. Recalcul par partition et lignage (dernier run gold) ===
+            gold_table    mois  gold_version
+          gold_ca_mois 2018-03             1
+  gold_categories_mois 2018-03             1
+gold_ventes_canal_mois 2018-03             1
+Versions silver utilisées : [('orders=v24;customers=v24;order_items=v24;order_payments=v24;order_reviews=v24;dim_products=v0',)]

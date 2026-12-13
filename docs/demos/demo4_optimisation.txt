@@ -1,0 +1,19 @@
+
+=== 1. Construction : geolocation en 100 micro-lots dans le désordre ===
+1000163 lignes, 100 écritures. Requête testée : geolocation_state = 'RJ' AND geolocation_zip_code_prefix = '20775'
+
+=== 2. Compactage (optimize.compact, cible 1 Mio) ===
+Métriques : {'numFilesAdded': 50, 'numFilesRemoved': 100}
+
+=== 3. Z-order sur (geolocation_state, geolocation_zip_code_prefix), cible 1 Mio ===
+Métriques : {'numFilesAdded': 37, 'numFilesRemoved': 50}
+
+=== 4. Résultats ===
+             étape  version  fichiers  fichiers_candidats  temps_médian_ms  lignes_trouvées
+avant (micro-lots)       99       100                 100            304.7              348
+  après compactage      100        50                  50            218.5              348
+     après Z-order      101        37                   2             14.9              348
+
+Contrôle : le même nombre de lignes est trouvé à chaque étape (l'optimisation ne change pas le résultat).
+
+Lecture : « fichiers_candidats » = fichiers que le moteur ne peut pas écarter grâce aux bornes min/max du journal (data skipping). Les temps dépendent du portable : comparez les ratios, pas les valeurs absolues.

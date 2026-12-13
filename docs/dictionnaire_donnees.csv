@@ -1,0 +1,54 @@
+﻿table,zone,colonne,description,exemple,pct_vide,pct_absent_du_lot,nb_distincts,nb_lignes_table
+orders,batches,order_id,Identifiant unique de la commande,e5fa5a7210941f7d56d0208e4e071d35,0.0,0.0,99441,99441
+orders,batches,customer_id,Identifiant du client pour cette commande (unique par commande),683c54fc24d40ee9f8a6fc179fd9856c,0.0,0.0,99441,99441
+orders,batches,order_status,"Statut : delivered, shipped, canceled, ...",canceled,0.0,0.0,8,99441
+orders,batches,order_purchase_timestamp,Date et heure de l'achat (sert à définir le lot),2016-09-05 00:15:34,0.0,0.0,98875,99441
+orders,batches,order_approved_at,Date d'approbation du paiement,2016-10-07 13:17:15,0.2,0.0,90734,99441
+orders,batches,order_delivered_carrier_date,Date de remise au transporteur,2016-10-18 13:14:51,1.8,0.0,81019,99441
+orders,batches,order_delivered_customer_date,Date de livraison au client,2016-11-09 07:47:38,3.0,0.0,95665,99441
+orders,batches,order_estimated_delivery_date,Date de livraison estimée,2016-10-28 00:00:00,0.0,0.0,459,99441
+orders,batches,sales_channel,"Canal de vente (web, app, marketplace) - colonne SIMULEE, absente avant 2018-01",web,0.0,45.7,3,99441
+customers,batches,customer_id,Identifiant client lié à une commande,86dc2ffce2dfff336de2f386a786e574,0.0,0.0,99441,99441
+customers,batches,customer_unique_id,Identifiant réel du client (repris d'une commande à l'autre) - donnée personnelle (RGPD),830d5b7aaa3b6f1e9ad63703bec97d23,0.0,0.0,96096,99441
+customers,batches,customer_zip_code_prefix,5 premiers chiffres du code postal,14600,0.0,0.0,14994,99441
+customers,batches,customer_city,Ville du client,sao joaquim da barra,0.0,0.0,4119,99441
+customers,batches,customer_state,Etat du client (code à 2 lettres),SP,0.0,0.0,27,99441
+order_items,batches,order_id,Identifiant de la commande,2e7a8482f6fb09756ca50c10d7bfc047,0.0,0.0,98666,112650
+order_items,batches,order_item_id,Numéro de l'article dans la commande,1,0.0,0.0,21,112650
+order_items,batches,product_id,Identifiant du produit,c1488892604e4ba5cff5b4eb4d595400,0.0,0.0,32951,112650
+order_items,batches,seller_id,Identifiant du vendeur,1554a68530182680ad5c8b042c3ab563,0.0,0.0,3095,112650
+order_items,batches,shipping_limit_date,Date limite d'expédition par le vendeur,2016-10-26 18:25:19,0.0,0.0,93318,112650
+order_items,batches,price,Prix de l'article (BRL),39.99,0.0,0.0,5968,112650
+order_items,batches,freight_value,Frais de port de l'article (BRL),31.67,0.0,0.0,6999,112650
+order_payments,batches,order_id,Identifiant de la commande,2e7a8482f6fb09756ca50c10d7bfc047,0.0,0.0,99440,103886
+order_payments,batches,payment_sequential,Numéro du paiement (si plusieurs moyens de paiement),1,0.0,0.0,29,103886
+order_payments,batches,payment_type,"Moyen de paiement (credit_card, boleto, voucher, debit_card)",credit_card,0.0,0.0,5,103886
+order_payments,batches,payment_installments,Nombre d'échéances,1,0.0,0.0,24,103886
+order_payments,batches,payment_value,Montant du paiement (BRL),136.23,0.0,0.0,29077,103886
+order_reviews,batches,review_id,Identifiant de l'avis (non unique dans le fichier source),a93139d9d1314158c080e3db7e79618b,0.0,0.0,98410,99224
+order_reviews,batches,order_id,Identifiant de la commande évaluée,e5fa5a7210941f7d56d0208e4e071d35,0.0,0.0,98673,99224
+order_reviews,batches,review_score,Note de 1 à 5,1,0.0,0.0,5,99224
+order_reviews,batches,review_comment_title,Titre du commentaire (souvent vide),super recomendado,88.3,0.0,4528,99224
+order_reviews,batches,review_comment_message,Texte du commentaire (souvent vide),Comprei dois produtos desta loja parceir,58.7,0.0,36160,99224
+order_reviews,batches,review_creation_date,Date d'envoi de l'enquête de satisfaction,2016-10-29 00:00:00,0.0,0.0,636,99224
+order_reviews,batches,review_answer_timestamp,Date et heure de réponse,2016-10-30 01:47:48,0.0,0.0,98248,99224
+products,reference,product_id,Identifiant du produit,1e9e8ef04dbcff4541ed26657ea517e5,0.0,0.0,32951,32951
+products,reference,product_category_name,Catégorie (en portugais),perfumaria,1.9,0.0,74,32951
+products,reference,product_name_lenght,Longueur du nom du produit (faute d'orthographe d'origine),40,1.9,0.0,67,32951
+products,reference,product_description_lenght,Longueur de la description (faute d'orthographe d'origine),287,1.9,0.0,2961,32951
+products,reference,product_photos_qty,Nombre de photos,1,1.9,0.0,20,32951
+products,reference,product_weight_g,Poids en grammes,225,0.0,0.0,2205,32951
+products,reference,product_length_cm,Longueur en cm,16,0.0,0.0,100,32951
+products,reference,product_height_cm,Hauteur en cm,10,0.0,0.0,103,32951
+products,reference,product_width_cm,Largeur en cm,14,0.0,0.0,96,32951
+sellers,reference,seller_id,Identifiant du vendeur,3442f8959a84dea7ee197c632cb2df15,0.0,0.0,3095,3095
+sellers,reference,seller_zip_code_prefix,5 premiers chiffres du code postal,13023,0.0,0.0,2246,3095
+sellers,reference,seller_city,Ville du vendeur,campinas,0.0,0.0,611,3095
+sellers,reference,seller_state,Etat du vendeur,SP,0.0,0.0,23,3095
+geolocation,reference,geolocation_zip_code_prefix,5 premiers chiffres du code postal (plusieurs lignes par préfixe),01037,0.0,0.0,19015,1000163
+geolocation,reference,geolocation_lat,Latitude,-23.54562128115268,0.0,0.0,717372,1000163
+geolocation,reference,geolocation_lng,Longitude,-46.63929204800168,0.0,0.0,717615,1000163
+geolocation,reference,geolocation_city,Ville,sao paulo,0.0,0.0,8011,1000163
+geolocation,reference,geolocation_state,Etat,SP,0.0,0.0,27,1000163
+product_category_name_translation,reference,product_category_name,Catégorie en portugais,beleza_saude,0.0,0.0,71,71
+product_category_name_translation,reference,product_category_name_english,Catégorie en anglais,health_beauty,0.0,0.0,71,71
