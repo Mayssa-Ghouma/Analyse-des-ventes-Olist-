@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Boutique Olist</title>
+<style>
+:root{--bg:#f4f7fc;--card:#fff;--ink:#17243a;--mut:#718096;--line:#e2e8f0;--brand:#2563eb;--brand-dark:#1d4ed8;--brand-ink:#fff;--ok:#16804a;--okbg:#e8f7ef;--warn:#a15c00;--warnbg:#fff3df;--bad:#b3261e;--badbg:#fdeceb;--shadow:0 12px 35px rgba(30,64,175,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:14px clamp(16px,4vw,54px);display:flex;align-items:center}header h1{font-size:19px;letter-spacing:-.5px;margin:0;font-weight:800;flex:1}header h1 span{color:var(--brand)}header h1 .brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:9px;border-radius:11px;background:var(--brand);color:#fff;font-size:17px;vertical-align:middle}
+main{max-width:1320px;margin:0 auto;padding:24px clamp(14px,3vw,34px) 54px}.shop-intro{margin:10px 0 22px}.eyebrow{text-transform:uppercase;letter-spacing:2px;color:var(--brand);font-size:11px;font-weight:800}.shop-intro h2{font-size:clamp(27px,4vw,42px);line-height:1.1;letter-spacing:-1.5px;margin:7px 0}.shop-intro p{color:var(--mut);margin:0;max-width:650px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.chip{border:1px solid var(--line);background:#fff;color:#4e5b70;border-radius:999px;padding:8px 15px;cursor:pointer;font:inherit;font-size:13px;font-weight:650;transition:.18s}.chip:hover{border-color:var(--brand);transform:translateY(-1px)}.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}@media(max-width:900px){.layout{grid-template-columns:1fr}#checkout{position:static!important}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:17px;align-content:start}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 14px rgba(30,64,175,.035)}.prod{padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s,border-color .2s;background:var(--card)}.prod:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#b9cdfb}.prod.on{border:2px solid var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.11)}.prod-photo{position:relative;height:205px;background:#eaf0fb;overflow:hidden}.prod-photo img{position:relative;z-index:1;width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s}.prod:hover .prod-photo img{transform:scale(1.055)}.photo-fallback{position:absolute;inset:0;display:grid;place-items:center;font-size:48px;background:linear-gradient(135deg,#e6efff,#f4f7fc)}.prod-badge{position:absolute;z-index:2;top:12px;left:12px;background:rgba(255,255,255,.94);color:var(--brand-dark);border-radius:999px;padding:5px 9px;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase}.prod-info{padding:14px 15px 16px}.prod-category{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:1.2px;font-weight:800}.prod b{display:block;margin-top:5px;font-size:15px;line-height:1.35}.prod small{display:block;color:var(--mut);font-size:11px;margin-top:7px}.prod-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.price{font-weight:850;color:var(--brand);font-size:17px}.select-hint{font-size:11px;color:var(--mut)}
+#checkout{position:sticky;top:88px;padding:21px;border-radius:18px;box-shadow:var(--shadow)}#checkout>b{font-size:18px;letter-spacing:-.4px}#checkout .checkout-sub{color:var(--mut);font-size:12px;margin-top:3px}label{display:block;font-size:12px;color:var(--mut);margin:13px 0 5px;font-weight:700}select,input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fbfcff;color:var(--ink);font:inherit;outline:none}select:focus,input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.10)}.qty{display:flex;align-items:center;gap:12px}.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#f2f6ff;color:var(--ink);font-size:18px;cursor:pointer}.qty b{min-width:18px;text-align:center}.btn{display:block;width:100%;margin-top:16px;padding:12px;border:0;border-radius:11px;background:var(--brand);color:var(--brand-ink);font:inherit;font-weight:750;cursor:pointer;transition:.18s}.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed}.ok{background:var(--okbg);border:1px solid var(--ok);border-radius:12px;padding:15px;margin-top:16px}.ok h3{margin:0 0 6px;color:var(--ok)}.big{font-size:20px;font-weight:800}.warn{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:13px}.bad{background:var(--badbg);color:var(--bad);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:13px}.mut{color:var(--mut);font-size:13px}.hide{display:none}
+nav{display:flex;gap:6px;align-items:center}
+.tab-btn{background:transparent;border:0;color:var(--mut);font:inherit;font-weight:700;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tab-btn:hover{color:var(--brand);background:#eff5ff}
+.tab-btn.on{background:var(--brand);color:#fff}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.flow .card b{font-size:26px;display:block}
+.flow .card span{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.row .btn{width:auto;margin:0;padding:9px 14px;flex:0 0 auto}
+.btn.sec{background:#eff5ff;color:var(--ink);border:1px solid #d7e4fb;font-weight:650;margin-top:0}
+.btn.sec:hover{background:#e2edff;color:var(--brand-dark)}
+.tag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.t-ok{background:var(--okbg);color:var(--ok)}
+.t-warn{background:var(--warnbg);color:var(--warn)}
+.t-bad{background:var(--badbg);color:var(--bad)}
+.t-mut{background:#eef2f7;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:7px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right}
+@media(max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{flex-wrap:wrap;gap:8px}header h1{flex-basis:100%}nav{width:100%}.tab-btn{padding:8px 11px;font-size:12px}.flow{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){header{padding:12px 14px}header h1{font-size:16px}main{padding-top:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.prod-photo{height:145px}.prod-info{padding:11px}.prod b{font-size:13px}.price{font-size:15px}.select-hint{display:none}}
+</style></head><body>
+<header><h1><span class="brand-mark">O</span>olist <span>· boutique</span></h1><nav><button id="t-shop" class="tab-btn on" type="button">Boutique</button><button id="t-back" class="tab-btn" type="button">Coulisses data</button></nav></header>
+<main><section id="shop"><div class="shop-intro"><div><div class="eyebrow">La sélection Olist</div><h2>Des essentiels, choisis pour vous.</h2><p>Explorez notre sélection maison, beauté, technologie et loisirs. Choisissez un article pour estimer sa date de livraison.</p></div></div><div class="chips" id="cats"></div><div class="layout"><div class="grid" id="prods"></div><aside class="card" id="checkout"><b>Votre commande</b><div class="checkout-sub">Sélectionnez un produit pour commencer.</div><div id="sel" class="mut" style="margin-top:8px">Choisissez un produit à gauche.</div><div id="form" class="hide"><label>Quantité</label><div class="qty"><button id="qm" type="button">−</button><b id="qv">1</b><button id="qp" type="button">+</button></div><label for="state">Livrer à (état)</label><select id="state"></select><label for="zip">Code postal (CEP, 5 premiers chiffres)</label><input id="zip" maxlength="5" inputmode="numeric"><div class="price" style="margin-top:14px">Total articles : <span id="total"></span></div><button class="btn" id="buy" type="button">Commander</button></div><div id="result"></div></aside></div></section>
+<section id="back" class="hide">
+  <div class="shop-intro">
+    <div>
+      <div class="eyebrow">Suivi du pipeline</div>
+      <h2>Les coulisses data.</h2>
+      <p>Suivez le parcours des commandes, de leur ingestion jusqu'au suivi de la dérive du modèle.</p>
+    </div>
+  </div>
+  <p class="mut">Chaque commande part dans le <b>Bronze</b> (SeaweedFS). Le micro-batch la nettoie (<b>Silver</b>), calcule les variables du modèle (<b>Gold ML</b>), puis mesure la <b>dérive</b> quand il y a assez de commandes.</p>
+  <div class="flow" id="flow"></div>
+  <div class="card" style="margin-top:12px">
+    <b>Actions de démo</b>
+    <div class="row">
+      <button class="btn sec" data-bulk="normal" type="button">+100 commandes normales</button>
+      <button class="btn sec" data-bulk="drift" type="button">+100 commandes « atypiques » (dérive)</button>
+      <button class="btn sec" id="dl" type="button">Simuler les livraisons</button>
+      <select id="slow" style="width:auto;max-width:260px">
+        <option value="1">livraisons normales</option>
+        <option value="1.6">transporteur en retard (×1,6)</option>
+      </select>
+      <button class="btn" id="run" type="button">▶ Lancer le pipeline</button>
+    </div>
+    <div id="msg" class="mut" style="margin-top:10px"></div>
+  </div>
+  <div class="card" style="margin-top:12px"><b>Dernier passage</b><div id="last" class="mut" style="margin-top:8px">—</div></div>
+</section>
+</main>
+<script>
+const $=s=>document.querySelector(s),fmtR=v=>'R$ '+v.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+// Plusieurs photos différentes par catégorie : une photo différente est attribuée à chaque produit.
+const PHOTO={
+ bed_bath_table:[
+  {url:'https://d2v5b6dndmmv0y.cloudfront.net/rails/active_storage/blobs/proxy/eyJfcmFpbHMiOnsibWVzc2FnZSI6IkJBaHBBKzlJaHc9PSIsImV4cCI6bnVsbCwicHVyIjoiYmxvYl9pZCJ9fQ%3D%3D--86cf758ecc42596aed743d6ae8f61d0b1e070c27/IMG-20250503-WA0108_a96d3890-ed03-48ac-a59f-214198ec7f5e.jpg?locale=de',alt:'Linge de lit dans une chambre lumineuse'},
+  {url:'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=900&q=85',alt:'Chambre avec literie claire'},
+  {url:'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=85',alt:'Textiles et décoration de maison'}],
+ health_beauty:[
+  {url:'https://images.squarespace-cdn.com/content/v1/5cd4fe81e8ba44074755e672/1659338665458-JIA37ZOG077A7J44VOXS/Jeunifique-336.jpg',alt:'Produits de soin et sérums beauté'},
+  {url:'https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=85',alt:'Flacons de soins cosmétiques'},
+  {url:'https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=85',alt:'Maquillage et accessoires beauté'}],
+ sports_leisure:[
+  {url:'https://cdn.27.ua/sc--media--prod/default/c0/e5/05/c0e50521-663b-4237-b953-e5bee46683cc.jpg',alt:'Équipement de fitness'},
+  {url:'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=85',alt:'Entraînement sportif'},
+  {url:'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=85',alt:'Accessoires de sport'}],
+ computers_accessories:[
+  {url:'https://www.showgiftprive.com/cdn/shop/collections/Peripheriques_de_jeu_RGB_sur_fond_blanc_d04273d4-b847-496b-89e7-47a015650d89.png?v=1773508308',alt:'Clavier et accessoires informatiques'},
+  {url:'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=85',alt:'Souris informatique'},
+  {url:'https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=85',alt:'Casque audio'}],
+ furniture_decor:[
+  {url:'https://furnified.com/cdn/shop/products/Gordon-cognac-lederen-fauteuil.alt_700x700.jpg?v=1673269442',alt:'Fauteuil en cuir contemporain'},
+  {url:'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=85',alt:'Canapé contemporain'},
+  {url:'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=85',alt:'Mobilier et décoration intérieure'}],
+ housewares:[
+  {url:'https://d1p0kjf7jiqoy5.cloudfront.net/customer_center/fb8bcf044c3b4c1f9372933b331d1551.jpg',alt:'Ustensiles de cuisine'},
+  {url:'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=900&q=85',alt:'Cuisine équipée et accessoires'},
+  {url:'https://images.unsplash.com/photo-1584990347449-a8e0b6f8c2b8?auto=format&fit=crop&w=900&q=85',alt:'Vaisselle et accessoires de table'}],
+ watches_gifts:[
+  {url:'https://setare.com/files/2025/10/b7aad762-5ad0-4164-bc73-e1019a16d668.jpg',alt:'Montre-bracelet présentée comme cadeau'},
+  {url:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85',alt:'Montre-bracelet photographiée en studio'},
+  {url:'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=900&q=85',alt:'Coffret cadeau'}],
+ telephony:[
+  {url:'https://www.cnproductphotography.com/ueditor/php/upload/image/20200512/1589274583419013.WEBP',alt:'Téléphone mobile photographié en studio'},
+  {url:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=85',alt:'Smartphone'},
+  {url:'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=900&q=85',alt:'Téléphone mobile récent'}]
+};
+let CAT=null,cat=null,prod=null,qty=1;
+const longDate=iso=>new Date(iso+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+async function j(url,opt){const r=await fetch(url,opt);if(!r.ok){let d='';try{d=(await r.json()).detail}catch(e){}throw new Error(d||r.statusText)}return r.json()}
+const post=(u,b)=>j(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})});
+async function init(){try{CAT=await j('/api/catalog');if(!CAT.categories?.length)throw new Error('Le catalogue ne contient aucune catégorie.');cat=CAT.categories[0].id;$('#cats').innerHTML=CAT.categories.map(c=>`<button class="chip" type="button" data-c="${c.id}">${c.icon} ${c.label}</button>`).join('');$('#state').innerHTML=CAT.states.map(s=>`<option value="${s.code}">${s.name} (${s.code})</option>`).join('');$('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawProds()}};$('#state').onchange=()=>{$('#zip').value=CAT.states.find(s=>s.code===$('#state').value)?.zip||''};$('#state').value=(CAT.states.find(s=>s.code==='SP')||CAT.states[0]).code;$('#state').onchange();drawProds()}catch(e){$('#prods').innerHTML=`<div class="bad">Impossible de charger la boutique : ${e.message}</div>`}}
+function drawProds(){document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.c===cat));const category=CAT.categories.find(c=>c.id===cat),icon=category.icon,photos=PHOTO[cat]||[];$('#prods').innerHTML=CAT.products.filter(p=>p.category===cat).map((p,i)=>{const photo=photos.length?photos[i%photos.length]:null;return `<button class="card prod ${prod&&prod.id===p.id?'on':''}" type="button" data-p="${p.id}"><div class="prod-photo">${photo?`<img src="${photo.url}" alt="${photo.alt}" loading="lazy" onerror="this.style.display='none'">`:''}<span class="photo-fallback">${icon}</span><span class="prod-badge">${i===2?'Premium':i===1?'Classique':'Sélection'}</span></div><div class="prod-info"><div class="prod-category">${category.label}</div><b>${p.name}</b><small>Expédié depuis ${p.seller_state} · ${(p.weight_g/1000).toFixed(1)} kg</small><div class="prod-bottom"><span class="price">${fmtR(p.price)}</span><span class="select-hint">Voir le produit ↗</span></div></div></button>`}).join('');$('#prods').onclick=e=>{const b=e.target.closest('[data-p]');if(b){prod=CAT.products.find(p=>p.id===b.dataset.p);qty=1;$('#result').innerHTML='';drawSel();drawProds()}}}
+function drawSel(){if(!prod)return;$('#sel').innerHTML=`<b>${prod.name}</b><br><span class="mut">${fmtR(prod.price)} l'unité</span>`;$('#form').classList.remove('hide');$('#qv').textContent=qty;$('#total').textContent=fmtR(prod.price*qty)}
+$('#qm').onclick=()=>{qty=Math.max(1,qty-1);drawSel()};$('#qp').onclick=()=>{qty=Math.min(20,qty+1);drawSel()};
+$('#buy').onclick=async()=>{if(!prod)return;const b=$('#buy');b.disabled=true;b.textContent='Calcul de la date de livraison…';try{const r=await post('/api/orders',{product_id:prod.id,quantity:qty,state:$('#state').value,zip:$('#zip').value});$('#result').innerHTML=`<div class="ok"><h3>✅ Commande confirmée</h3><div class="mut">N° ${r.order_id}</div><p style="margin:10px 0 2px">Elle sera livrée au plus tard le</p><div class="big">${longDate(r.announced_date)}</div></div>`+(!r.model_available?'<div class="warn">Le modèle de prédiction est indisponible : date standard de la plateforme affichée.</div>':'')}catch(e){$('#result').innerHTML=`<div class="bad">Commande impossible : ${e.message}</div>`}b.disabled=false;b.textContent='Commander'};
+
+const tab=t=>{
+  ['shop','back'].forEach(k=>{
+    $('#'+k).classList.toggle('hide',k!==t);
+    $('#t-'+(k==='back'?'back':'shop')).classList.toggle('on',k===t);
+  });
+  if(t==='back') refresh();
+};
+$('#t-shop').onclick=()=>tab('shop');
+$('#t-back').onclick=()=>tab('back');
+
+const n=v=>v==null?'—':v.toLocaleString('fr-FR');
+
+async function refresh(){
+  if(!$('#back') || $('#back').classList.contains('hide')) return;
+  try{
+    const s=await j('/api/pipeline/status');
+    $('#flow').innerHTML=[
+      ['🥉 Bronze',s.bronze_events,`${n(s.pending_events)} en attente`],
+      ['🥈 Silver',s.silver_orders,`${n(s.silver_quarantine)} en quarantaine`],
+      ['🥇 Gold ML',s.gold_rows,`${n(s.runs)} passage(s)`],
+      ['📈 Dérive',null,'']
+    ].map(([t,v,sub],i)=>{
+      if(i<3) return `<div class="card"><span>${t}</span><b>${n(v)}</b><span>${sub}</span></div>`;
+      const d=s.last_run;
+      const tag=!d?'<span class="tag t-mut">pas encore</span>':
+        d.drift_status!=='done'?`<span class="tag t-mut">${d.drift_status==='skipped'?'ignorée':d.drift_status}</span>`:
+        d.drift_detected?'<span class="tag t-bad">dérive détectée</span>':'<span class="tag t-ok">stable</span>';
+      return `<div class="card"><span>${t}</span><b>${d&&d.drift_score!=null?Math.round(d.drift_score*100)+' %':'—'}</b>${tag}</div>`;
+    }).join('');
+
+    const l=s.last_run;
+    $('#last').innerHTML=!l?'Aucun passage pour l’instant.':
+      `<table>
+        <tr><td>Statut</td><td>${l.status}${s.running?' (en cours…)':''}</td></tr>
+        <tr><td>Événements traités</td><td>${n(l.events)} (${n(l.created)} commandes, ${n(l.delivered)} livraisons, ${n(l.rejected)} rejetées)</td></tr>
+        <tr><td>Gold ML</td><td>${n(l.gold_rows)} lignes dont ${n(l.delivered_rows)} livrées</td></tr>
+        <tr><td>Dérive</td><td>${l.drift_status||'—'}${l.message?' — '+l.message:''}</td></tr>
+        <tr><td>Ré-entraînement recommandé</td><td>${l.retrain_recommended==null?'—':l.retrain_recommended?'<b>oui</b>':'non'}</td></tr>
+      </table>`;
+    if(s.spooled) $('#msg').innerHTML='⚠️ Des événements attendent d’être rejoués (entrepôt injoignable).';
+  }catch(e){
+    $('#flow').innerHTML=`<div class="bad" style="grid-column:1/-1">Entrepôt de données injoignable : ${e.message}</div>`;
+  }
+}
+setInterval(refresh,4000);
+
+const say=t=>$('#msg').textContent=t;
+document.querySelectorAll('[data-bulk]').forEach(b=>b.onclick=async()=>{
+  say('Génération…');
+  try{
+    const r=await post('/api/admin/bulk',{n:100,regime:b.dataset.bulk});
+    say(`${r.created} commandes envoyées au Bronze (${r.regime}).`);
+  }catch(e){say(e.message)}
+  refresh();
+});
+$('#dl').onclick=async()=>{
+  say('Simulation des livraisons (le pipeline Silver tourne d’abord)…');
+  try{
+    const r=await post('/api/admin/deliver',{slowdown:parseFloat($('#slow').value)});
+    say(`${r.delivered} livraisons simulées (×${r.slowdown}).`);
+  }catch(e){say(e.message)}
+  refresh();
+};
+$('#run').onclick=async()=>{
+  say('Pipeline en cours (Silver → Gold → dérive)…');
+  $('#run').disabled=true;
+  try{
+    const r=await post('/api/pipeline/run');
+    say(r.status==='ok'?`Terminé : ${r.events} événements, dérive : ${r.drift.status}.`:r.message||r.status);
+  }catch(e){say(e.message)}
+  $('#run').disabled=false;
+  refresh();
+};
+
+init();
+</script></body></html>
