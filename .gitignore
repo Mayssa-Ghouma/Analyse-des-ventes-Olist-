@@ -1,0 +1,10 @@
+# Variables d'environnement et secrets
+.env
+.env.*
+# Données locales et stockage
+seaweed_data/
+cluster/
+s3.json
+cluster_backup*/ 
+data_backup*
+.venv/
