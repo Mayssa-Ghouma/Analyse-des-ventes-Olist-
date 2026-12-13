@@ -1,0 +1,7 @@
+﻿versions,nb,operation,horodatage_utc,parametres
+v0,1,WRITE,2026-11-17 10:54:21,mode = Append
+v1-v24,24,MERGE,2026-11-17 13:18:45,mergePredicate = t._row_key = s._row_key
+v25,1,ADD CONSTRAINT,2026-11-17 13:20:52,"constraints = [{""name"":""price_positive"",""expr"":""price >= 0""}]"
+v26,1,DELETE,2026-11-17 13:51:23,"predicate = order_id IN ('5837a2c844decae8a778657425f6d664', 'bf92c69b7cc70f7fc2c37de43e3661"
+v27,1,VACUUM START,2026-11-17 13:51:42,
+v28,1,VACUUM END,2026-11-17 13:51:42,

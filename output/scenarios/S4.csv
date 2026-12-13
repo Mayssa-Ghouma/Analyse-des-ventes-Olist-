@@ -1,0 +1,5 @@
+﻿periode,sales_channel,nb_commandes,part_pct
+avant 2018-01,non_renseigne,44668.0,100.0
+depuis 2018-01,app,17919.0,33.5
+depuis 2018-01,marketplace,17788.0,33.2
+depuis 2018-01,web,17824.0,33.3
