@@ -25,8 +25,7 @@
 9. [Gouvernance](#9-gouvernance)
 10. [Structure du dépôt](#10-structure-du-dépôt)
 11. [Installation et exécution](#11-installation-et-exécution)
-12. [Limites et pistes d'amélioration](#12-limites-et-pistes-damélioration)
-13. [Références](#13-références)
+12. [Références](#13-références)
 
 ---
 
