@@ -9,8 +9,7 @@
 
 > Architecture médaillon (bronze, silver, gold) sur **SeaweedFS**, **Delta Lake** et **DuckDB**, appliquée aux données de la plateforme e-commerce brésilienne **Olist**, avec une extension **Machine Learning** qui prédit la date de livraison.
 
-**Réalisé par :** Mayssa Ghouma et Mariam Gargouri · Projet I3 Data Engineering
-
+**Réalisé par :** Mayssa Ghouma et Mariam Gargouri 
 ---
 
 ## Sommaire
