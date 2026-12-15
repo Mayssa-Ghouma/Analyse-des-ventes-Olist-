@@ -346,19 +346,7 @@ Premier lancement de Superset : créez un administrateur avec `docker exec -it o
 
 ---
 
-## 12. Limites et pistes d'amélioration
-
-| Limite | Piste |
-|---|---|
-| **Volume** : environ 100 000 commandes, mais 1 M de lignes de géolocalisation ; charger une table entière peut saturer 8 Go | Lecture par dataset et par lots, compactage ; Spark ou cluster au-delà |
-| **Concurrence d'écriture** : un seul écrivain à la fois | Catalogue avec verrouillage, orchestrateur qui sérialise les écritures |
-| **Sécurité** : HTTP sans chiffrement, clé S3 unique | TLS, clés par utilisateur, droits par bucket |
-| **Coût du VACUUM** : il efface aussi l'historique des tables touchées | Ne vacuumer que les tables concernées, fixer une rétention |
-| **Traces résiduelles** dans le `_delta_log` après effacement | Pseudonymiser en amont, réécrire ou purger le journal |
-
----
-
-## 13. Références
+## 12. Références
 
 - Armbrust et al. (2020), *Delta Lake: High-Performance ACID Table Storage over Cloud Object Stores*, PVLDB 13(12).
 - Armbrust, Ghodsi, Xin, Zaharia (2021), *Lakehouse: A New Generation of Open Platforms that Unify Data Warehousing and Advanced Analytics*, CIDR 2021.
